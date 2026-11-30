@@ -40,12 +40,12 @@ function MovementTypeLabel({ type }: { type: MovementType }) {
 }
 
 /** Historique filtrable des mouvements (centre, produit, type, période) + saisies non synchronisées. */
-export function MovementHistory({ centerId, productId, title, onCorrect }:
-  { centerId: string; productId?: string; title: string; onCorrect?: (m: Movement) => void }) {
+export function MovementHistory({ centerId, productId, title, onCorrect, pageSize = 20 }:
+  { centerId: string; productId?: string; title: string; onCorrect?: (m: Movement) => void; pageSize?: number }) {
   const { t, i18n } = useTranslation();
   const lang = i18n.language;
   const { queue } = useOffline();
-  const [filters, setFilters] = useState<MovementFilters>({ centerId, productId, page: 0, size: 20 });
+  const [filters, setFilters] = useState<MovementFilters>({ centerId, productId, page: 0, size: pageSize });
   const query = useMovements(filters);
   const pending = queue.filter((q) => q.input.centerId === centerId && (!productId || q.input.productId === productId));
   const set = (patch: Partial<MovementFilters>) => setFilters((f) => ({ ...f, ...patch, page: patch.page ?? 0 }));

@@ -189,7 +189,7 @@ export function CenterStockPage() {
                   </table>
                 </div>
               )}
-              <MovementHistory centerId={centerId} title={t('stock.history')} />
+              <MovementHistory centerId={centerId} title={t('stock.history')} pageSize={10} />
               <AnomalyModal open={anomalyOpen} centerId={centerId} products={rows} onClose={() => setAnomalyOpen(false)}
                 onDone={(m) => { setAnomalyOpen(false); setToast(m); }} />
             </div>

@@ -130,6 +130,7 @@ const en: Messages = {
     alertQtyNoThreshold: '{{qty}} {{unit}}',
     alertLot: 'Lot {{lot}} · {{qty}} {{unit}} · exp. {{date}}',
     highRisk: 'Estimated stock-out risks',
+    noHighRisk: 'No product has an estimated cover below 14 days.',
     highRiskHint: 'Indicative estimates (consumption over the last {{days}} days) — not a clinical recommendation.',
     createRequest: 'Create a request',
     viewProduct: 'View product',

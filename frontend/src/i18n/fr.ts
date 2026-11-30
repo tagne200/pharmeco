@@ -128,6 +128,7 @@ const fr = {
     alertQtyNoThreshold: '{{qty}} {{unit}}',
     alertLot: 'Lot {{lot}} · {{qty}} {{unit}} · exp. {{date}}',
     highRisk: 'Risques de rupture estimés',
+    noHighRisk: 'Aucun produit n’a une couverture estimée inférieure à 14 jours.',
     highRiskHint: 'Estimations indicatives (consommation des {{days}} derniers jours) — pas une recommandation clinique.',
     createRequest: 'Créer une demande',
     viewProduct: 'Voir le produit',

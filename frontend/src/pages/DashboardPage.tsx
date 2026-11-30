@@ -87,7 +87,7 @@ export function DashboardPage() {
               <Card title={t('dashboard.highRisk')}>
                 <p className="field-hint">{t('dashboard.highRiskHint', { days: data.riskWindowDays })}</p>
                 {data.highRisk.length === 0 ? (
-                  <EmptyState icon={<CircleCheck className="icon empty-icon ok" aria-hidden />} title="—" />
+                  <EmptyState icon={<CircleCheck className="icon empty-icon ok" aria-hidden />} title={t('dashboard.noHighRisk')} />
                 ) : (
                   <ul className="alert-list">
                     {data.highRisk.slice(0, 8).map((r) => (
