@@ -22,5 +22,5 @@ USER mediflux
 EXPOSE 8080
 ENV TZ=Africa/Douala
 HEALTHCHECK --interval=15s --timeout=3s --start-period=40s --retries=5 \
-  CMD wget -qO- http://localhost:8080/actuator/health/readiness | grep -q UP || exit 1
+  CMD wget -qO- http://127.0.0.1:8080/actuator/health/readiness | grep -q UP || exit 1
 ENTRYPOINT ["java", "-XX:MaxRAMPercentage=75", "-Duser.timezone=UTC", "-jar", "app.jar"]

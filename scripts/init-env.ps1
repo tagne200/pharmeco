@@ -1,4 +1,4 @@
-# Crée un fichier .env local avec des secrets aléatoires. Ne remplace jamais un .env existant.
+﻿# Crée un fichier .env local avec des secrets aléatoires. Ne remplace jamais un .env existant.
 $root = Split-Path -Parent $PSScriptRoot
 $envFile = Join-Path $root '.env'
 if (Test-Path $envFile) { Write-Host '.env existe déjà : rien n''est modifié.'; exit 0 }

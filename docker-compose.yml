@@ -30,7 +30,8 @@ services:
       MEDIFLUX_DEMO_ENABLED: ${MEDIFLUX_DEMO_ENABLED:-true}
       MEDIFLUX_DEMO_PASSWORD: ${MEDIFLUX_DEMO_PASSWORD:-}
     ports:
-      - "127.0.0.1:8080:8080"
+      # API et Swagger UI accessibles en local ; port modifiable via MEDIFLUX_API_PORT.
+      - "127.0.0.1:${MEDIFLUX_API_PORT:-8095}:8080"
 
   frontend:
     build: ./frontend
@@ -38,7 +39,8 @@ services:
       backend:
         condition: service_healthy
     ports:
-      - "127.0.0.1:3000:8080"
+      # Application web ; port modifiable via MEDIFLUX_WEB_PORT.
+      - "127.0.0.1:${MEDIFLUX_WEB_PORT:-3000}:8080"
 
 volumes:
   db-data:
