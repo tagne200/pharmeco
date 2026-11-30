@@ -1,0 +1,53 @@
+# MediFlux Cameroun — configuration. Aucun secret ici : tout vient de variables d'environnement.
+spring:
+  application:
+    name: mediflux
+  datasource:
+    url: ${MEDIFLUX_DB_URL:jdbc:postgresql://localhost:5432/mediflux}
+    username: ${MEDIFLUX_DB_USER:mediflux}
+    password: ${MEDIFLUX_DB_PASSWORD:}
+  flyway:
+    locations: classpath:db/migration
+  jackson:
+    default-property-inclusion: non_null
+  threads:
+    virtual:
+      enabled: true
+
+server:
+  port: ${PORT:8080}
+  forward-headers-strategy: framework
+  shutdown: graceful
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+mediflux:
+  zone: Africa/Douala
+  security:
+    # Clé HMAC encodée en Base64 (32 octets minimum). Obligatoire hors développement.
+    jwt-secret: ${MEDIFLUX_JWT_SECRET:}
+    # Autorise une clé éphémère générée au démarrage si aucune clé n'est fournie (développement uniquement).
+    allow-ephemeral-secret: ${MEDIFLUX_ALLOW_EPHEMERAL_SECRET:false}
+    token-ttl: ${MEDIFLUX_TOKEN_TTL:PT2H}
+  demo:
+    enabled: ${MEDIFLUX_DEMO_ENABLED:false}
+    # Mot de passe commun des comptes de démonstration ; aléatoire et affiché dans les journaux s'il est vide.
+    password: ${MEDIFLUX_DEMO_PASSWORD:}
+
+logging:
+  level:
+    root: INFO

@@ -1,0 +1,44 @@
+# MediFlux Cameroun — lancement local. Les secrets viennent du fichier .env (non versionné) :
+#   ./scripts/init-env.sh   (ou scripts/init-env.ps1 sous Windows)
+name: mediflux
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: mediflux
+      POSTGRES_USER: mediflux
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env (run scripts/init-env)}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mediflux -d mediflux"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  backend:
+    build: ./backend
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      MEDIFLUX_DB_URL: jdbc:postgresql://db:5432/mediflux
+      MEDIFLUX_DB_USER: mediflux
+      MEDIFLUX_DB_PASSWORD: ${POSTGRES_PASSWORD}
+      MEDIFLUX_JWT_SECRET: ${MEDIFLUX_JWT_SECRET:?Set MEDIFLUX_JWT_SECRET in .env (run scripts/init-env)}
+      MEDIFLUX_DEMO_ENABLED: ${MEDIFLUX_DEMO_ENABLED:-true}
+      MEDIFLUX_DEMO_PASSWORD: ${MEDIFLUX_DEMO_PASSWORD:-}
+    ports:
+      - "127.0.0.1:8080:8080"
+
+  frontend:
+    build: ./frontend
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:3000:8080"
+
+volumes:
+  db-data:

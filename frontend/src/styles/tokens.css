@@ -1,0 +1,68 @@
+/* Jetons de design — contrastes vérifiés AA (≥ 4,5:1) sur les fonds correspondants. */
+:root {
+  --font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', Ubuntu, sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  --bg: #f4f6f5;
+  --surface: #ffffff;
+  --surface-2: #eef2f1;
+  --border: #d3dbd8;
+  --text: #17201d;
+  --text-muted: #4f5d58;
+  --primary: #0f6b5c;
+  --primary-hover: #0b5649;
+  --primary-contrast: #ffffff;
+  --focus: #1a73e8;
+
+  --ok: #1d6b3a;
+  --ok-bg: #e3f3e8;
+  --warn: #8a4b00;
+  --warn-bg: #fff1dc;
+  --danger: #a4161a;
+  --danger-bg: #fde7e7;
+  --info: #1f4f8f;
+  --info-bg: #e5eefb;
+  --neutral: #44504c;
+  --neutral-bg: #e8ecea;
+
+  --banner-bg: #2b2f36;
+  --banner-text: #ffffff;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --radius: 10px;
+  --radius-sm: 6px;
+  --shadow: 0 1px 2px rgb(0 0 0 / 6%), 0 2px 8px rgb(0 0 0 / 5%);
+  --sidebar-w: 240px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111715;
+    --surface: #18211e;
+    --surface-2: #1f2a26;
+    --border: #33423d;
+    --text: #e8efec;
+    --text-muted: #a9b8b2;
+    --primary: #3fb39d;
+    --primary-hover: #5cc6b1;
+    --primary-contrast: #0b1512;
+    --focus: #8ab4f8;
+    --ok: #7fd49a;
+    --ok-bg: #173323;
+    --warn: #ffc069;
+    --warn-bg: #3a2a12;
+    --danger: #ff8a8a;
+    --danger-bg: #3d1a1b;
+    --info: #9cc3ff;
+    --info-bg: #182a44;
+    --neutral: #c3ccc8;
+    --neutral-bg: #26302d;
+    --banner-bg: #000000;
+    --shadow: 0 1px 2px rgb(0 0 0 / 40%);
+  }
+}
