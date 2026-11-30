@@ -1,0 +1,7 @@
+# Copier en terraform.tfvars (non versionné). Aucun secret ici : ils sont générés et stockés dans
+# AWS Secrets Manager par Terraform / RDS.
+region          = "eu-west-3"
+environment     = "demo"
+image_tag       = "remplacer-par-le-sha-git"
+demo_enabled    = true
+certificate_arn = ""

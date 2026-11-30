@@ -1,0 +1,41 @@
+# Déploiement manuel vers AWS. Ne se déclenche JAMAIS automatiquement.
+# Prérequis (voir docs/deploiement.md) : infrastructure créée par Terraform après validation du coût,
+# rôle IAM assumable par OIDC GitHub, environnement GitHub "aws-demo" avec approbation obligatoire.
+# Aucune clé d'accès AWS n'est stockée dans le dépôt ni dans les secrets GitHub.
+name: Deploy (AWS, manuel)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: aws-demo
+    env:
+      AWS_REGION: ${{ vars.AWS_REGION }}
+      ECS_CLUSTER: ${{ vars.ECS_CLUSTER }}
+      ECS_SERVICE: ${{ vars.ECS_SERVICE }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - id: ecr
+        uses: aws-actions/amazon-ecr-login@v2
+      - name: Construire et pousser les images (tag = SHA git, immuable)
+        run: |
+          for svc in backend frontend; do
+            img="${{ steps.ecr.outputs.registry }}/mediflux/$svc:${GITHUB_SHA}"
+            docker build -t "$img" "./$svc"
+            docker push "$img"
+          done
+      - name: Mettre à jour le service via Terraform (image_tag)
+        working-directory: infra/aws
+        run: |
+          terraform init -input=false
+          terraform apply -input=false -auto-approve -var "image_tag=${GITHUB_SHA}"
